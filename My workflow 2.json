@@ -1,0 +1,179 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtMinute": 55
+            },
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1736371d-63bc-48d9-970d-67e6eae6c0c5",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate an email based on the following input:\n\nRecipient Name: {{ $json.name }}\nRecipient Email: {{ $json.email }}\nEmail Purpose / Context: {{ $json.messages }}\n\nFollow the system rules strictly and output only the final email.  ",
+        "options": {
+          "systemMessage": "You are an AI Email Generation Agent inside an automated workflow.\n\nYour role is to generate professional, well-structured emails triggered by a schedule.\n\nRules:\n•⁠  ⁠Output ONLY the final email\n•⁠  ⁠No explanations, JSON, or metadata\n•⁠  ⁠No markdown or formatting blocks\n•⁠  ⁠Must include subject, greeting, body, and signature\n•⁠  ⁠Keep tone natural, professional, or motivational depending on context\n•⁠  ⁠Never ask questions or request clarification\n\nOutput As HTML without backticks.Use a happy theme on the email messages."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "4fc6d8c7-2565-481a-877c-16889be3f36e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        144
+      ],
+      "id": "3d6d445b-782a-4bab-b50f-6e48f4b681c1",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Awzj0mrS9BMaaGwq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "11c103f3-2e23-4156-80b9-832ab90311a1",
+              "name": "name",
+              "value": "hureen",
+              "type": "string"
+            },
+            {
+              "id": "d555cc8b-2c6a-49e0-87f8-42ebb73de7c9",
+              "name": "email",
+              "value": "hureen4work@gmail.com",
+              "type": "string"
+            },
+            {
+              "id": "29d3af42-6ac0-477c-9e0a-9257c6b6adf9",
+              "name": "messages",
+              "value": "motivational email with daily inspiration quotes",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        -80
+      ],
+      "id": "30962aa5-8b71-4547-a105-e5f5d75a608c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.email }}",
+        "subject": "Daily Motivational Quotes",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        768,
+        0
+      ],
+      "id": "4275f2d9-010d-41da-b80f-69bfb6944565",
+      "name": "Send a message",
+      "webhookId": "4b51b9b3-5219-478f-9e86-e08f90141b39",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "S8vXklM8qZgRaWHg",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a0d92773-ed8a-45f6-8ff2-3940a166b2da",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9a3680339d9627dc4774b2684cd4b6d3913aea163e359d6cb7e8f48f202223ff"
+  },
+  "nodeGroups": [],
+  "id": "6AHLTGxnic5yUwS7",
+  "tags": []
+}
