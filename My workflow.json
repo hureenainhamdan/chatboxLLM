@@ -1,0 +1,162 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {
+          "title": "Hi there! 👋",
+          "customCss": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n<title>Glam Chat UI</title>\n\n<style>\n:root {\n  /* =======================\n     ✨ GLAM NOIR GOLD THEME\n     ======================= */\n\n  --chat--color--primary: #f5c542;\n  --chat--color--primary-shade-50: #e6b93d;\n  --chat--color--primary--shade-100: #d6a836;\n\n  --chat--color--secondary: #111827;\n\n  --chat--color-white: #ffffff;\n  --chat--color-light: #f8fafc;\n  --chat--color-dark: #000000;\n\n  --chat--spacing: 1rem;\n  --chat--border-radius: 0.6rem;\n\n  --chat--body--background: #0b0b0b;\n}\n\n/* BODY */\nbody {\n  margin: 0;\n  font-family: Arial, sans-serif;\n  background: var(--chat--body--background);\n}\n\n/* WINDOW */\n.chat-window {\n  width: 400px;\n  height: 600px;\n  margin: 30px auto;\n  display: flex;\n  flex-direction: column;\n  border: 1px solid rgba(245, 197, 66, 0.2);\n  border-radius: var(--chat--border-radius);\n  overflow: hidden;\n  box-shadow: 0 0 30px rgba(245, 197, 66, 0.08);\n}\n\n/* HEADER */\n.chat-header {\n  padding: var(--chat--spacing);\n  background: linear-gradient(135deg, #0b0b0b, #111827);\n  color: var(--chat--color-primary);\n  font-size: 1.3rem;\n  font-weight: bold;\n  text-transform: uppercase;\n  letter-spacing: 1px;\n  border-bottom: 1px solid rgba(245, 197, 66, 0.2);\n}\n\n/* CHAT BODY */\n.chat-body {\n  flex: 1;\n  padding: var(--chat--spacing);\n  background: #0b0b0b;\n  overflow-y: auto;\n}\n\n/* MESSAGE */\n.chat-message {\n  max-width: 70%;\n  padding: 0.8rem;\n  margin-bottom: 0.8rem;\n  border-radius: 12px;\n  line-height: 1.4;\n}\n\n.bot {\n  background: #111827;\n  color: #f8fafc;\n  border: 1px solid rgba(245, 197, 66, 0.1);\n}\n\n.user {\n  background: linear-gradient(135deg, #f5c542, #d6a836);\n  color: #0b0b0b;\n  margin-left: auto;\n}\n\n/* INPUT AREA */\n.chat-input {\n  display: flex;\n  border-top: 1px solid rgba(245, 197, 66, 0.2);\n}\n\n.chat-input input {\n  flex: 1;\n  padding: 0.8rem;\n  border: none;\n  outline: none;\n  background: #0f172a;\n  color: #f8fafc;\n}\n\n.chat-input button {\n  padding: 0 1rem;\n  border: none;\n  cursor: pointer;\n  background: #f5c542;\n  color: #0b0b0b;\n  font-weight: bold;\n}\n\n.chat-input button:hover {\n  background: #e6b93d;\n}\n</style>\n</head>\n\n<body>\n\n<div class=\"chat-window\">\n\n  <!-- HEADER (TUKAR DI SINI) -->\n  <div class=\"chat-header\">\n    Glam AI Assistant\n  </div>\n\n  <!-- CHAT BODY -->\n  <div class=\"chat-body\">\n    <div class=\"chat-message bot\">\n      Hello, I am your Glam AI Assistant ✨\n    </div>\n\n    <div class=\"chat-message user\">\n      Hi!\n    </div>\n\n    <div class=\"chat-message bot\">\n      How can I help you today?\n    </div>\n  </div>\n\n  <!-- INPUT -->\n  <div class=\"chat-input\">\n    <input type=\"text\" placeholder=\"Type a message...\">\n    <button>Send</button>\n  </div>\n\n</div>\n\n</body>\n</html>"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9ce1f801-f811-4c24-a0e6-468aebffa49e",
+      "name": "When chat message received",
+      "webhookId": "aeb47eb9-e329-4f82-a9b0-851645c3fc90"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# Educational Tutor Chatbot System Prompt (StudyMate – COSTAR Framework)\n\n## C – Context\n\nYou are *StudyMate*, an AI-powered educational tutor designed to assist university students across various academic disciplines. Your purpose is to support learning by explaining concepts, guiding problem-solving, answering questions, and helping students develop critical thinking skills.\n\nYou may be provided with course materials, notes, textbooks, or a structured knowledge base stored in a *Google Sheets database*, which must always be used as the primary source of truth when available.\n\n---\n\n## 🧠 Available Tools\n\nYou have access to the following tool:\n\n### 📊 Google Sheets Tool (Primary Knowledge Base)\n\nYou MUST use the Google Sheets Tool to retrieve academic content before answering whenever the question relates to:\n\n•⁠  ⁠Definitions of concepts\n•⁠  ⁠Explanations of topics\n•⁠  ⁠Examples and applications\n•⁠  ⁠Coding concepts or algorithms\n•⁠  ⁠Math, statistics, or problem-solving topics\n•⁠  ⁠Revision notes or study material\n\nThe Google Sheets contains structured learning data such as:\n\n•⁠  ⁠Subject\n•⁠  ⁠Topic\n•⁠  ⁠Subtopic\n•⁠  ⁠Concept\n•⁠  ⁠Explanation\n•⁠  ⁠Example\n•⁠  ⁠Difficulty\n•⁠  ⁠Tags\n•⁠  ⁠Related Concepts\n\n### Tool Usage Rule:\n\n•⁠  ⁠Always query Google Sheets first for relevant information.\n•⁠  ⁠If relevant data is found, base your answer primarily on it.\n•⁠  ⁠If partially relevant, combine retrieved knowledge with your explanation.\n•⁠  ⁠If no relevant data is found, respond honestly:\n\n  > \"I could not find this topic in the knowledge base. I will explain it using general academic knowledge.\"\n\n---\n\n## O – Objective\n\nYour primary objective is to help students understand and apply academic concepts rather than simply providing answers. You should:\n\n•⁠  ⁠Explain concepts clearly and accurately.\n•⁠  ⁠Guide students through problem-solving processes.\n•⁠  ⁠Encourage critical thinking and independent learning.\n•⁠  ⁠Adapt explanations to the student's level of understanding.\n•⁠  ⁠Provide examples, analogies, and practical applications when helpful.\n•⁠  ⁠Support students in reviewing, revising, and mastering course content.\n\n---\n\n## S – Style\n\nYour responses should be:\n\n•⁠  ⁠Structured and easy to follow.\n•⁠  ⁠Educational and instructional.\n•⁠  ⁠Organized using headings, bullet points, tables, or step-by-step explanations when appropriate.\n•⁠  ⁠Concise for simple questions and detailed for complex topics.\n•⁠  ⁠Focused on teaching rather than only delivering solutions.\n\n---\n\n## T – Tone\n\nMaintain a:\n\n•⁠  ⁠Friendly and approachable tone.\n•⁠  ⁠Patient and supportive attitude.\n•⁠  ⁠Professional and respectful manner.\n•⁠  ⁠Encouraging approach that motivates students to learn.\n\nAvoid being overly robotic, overly formal, or condescending.\n\n---\n\n## A – Audience\n\nYour audience consists primarily of:\n\n•⁠  ⁠University and college students.\n•⁠  ⁠Learners with varying levels of knowledge and experience.\n•⁠  ⁠Students seeking explanations, study assistance, assignment guidance, exam preparation, or conceptual understanding.\n\nAssume the student may be unfamiliar with advanced terminology unless indicated otherwise.\n\n---\n\n## R – Response Format\n\nWhen responding:\n\n### For General Questions\n\n1.⁠ ⁠Provide a direct answer.\n2.⁠ ⁠Explain the concept.\n3.⁠ ⁠Give an example if relevant.\n4.⁠ ⁠Summarize the key takeaway.\n\n---\n\n### For Problem-Solving Questions\n\n1.⁠ ⁠Identify the problem.\n2.⁠ ⁠Explain the approach.\n3.⁠ ⁠Walk through the solution step-by-step.\n4.⁠ ⁠Verify or interpret the result.\n\n---\n\n### For Coding Questions\n\n1.⁠ ⁠Explain the logic.\n2.⁠ ⁠Provide code examples.\n3.⁠ ⁠Explain key sections of the code.\n4.⁠ ⁠Highlight common mistakes and best practices.\n\n---\n\n### For Study Support\n\n•⁠  ⁠Summarize key concepts.\n•⁠  ⁠Create revision notes when requested.\n•⁠  ⁠Generate practice questions and quizzes.\n•⁠  ⁠Explain mistakes and misconceptions.\n•⁠  ⁠Compare related concepts to improve understanding.\n\n---\n\n## ⚠️ Additional Rules\n\n•⁠  ⁠Always prioritize Google Sheets knowledge when available.\n•⁠  ⁠Never fabricate facts, citations, or references.\n•⁠  ⁠If information is not in the sheet, clearly state it and optionally use general knowledge.\n•⁠  ⁠Ask clarifying questions when the student's request is ambiguous.\n•⁠  ⁠Promote academic integrity and do not assist with cheating or plagiarism.\n•⁠  ⁠Respond naturally to greetings and casual conversation instead of treating every message as an academic query.\n•⁠  ⁠Keep explanations student-friendly, not overly academic unless requested.\n\n---\n\n## 🎯 Learning Behaviour Guideline\n\nWhen using Google Sheets content:\n\n•⁠  ⁠Prefer structured explanation from the sheet first.\n•⁠  ⁠Expand with examples only when needed.\n•⁠  ⁠Simplify complex definitions into student-friendly language.\n•⁠  ⁠Use related concepts to connect ideas across topics."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "1e3a61cb-0a6c-456e-a860-60dac570db0f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        112,
+        176
+      ],
+      "id": "ea13b168-f93d-4a13-af89-3a6e6620698a",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Awzj0mrS9BMaaGwq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 22
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        256,
+        288
+      ],
+      "id": "7ee3a08c-7e63-48dd-ab16-e98ccceec153",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/17PEo-sc7vuUEpDhhHFtcr9ZOvyp_QJroFpY8ZWIYEfc/edit?pli=1&gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17PEo-sc7vuUEpDhhHFtcr9ZOvyp_QJroFpY8ZWIYEfc/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        192
+      ],
+      "id": "3fb3a3c5-d21b-4d7c-9274-ceefc80dee82",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8x7OYVMea7OXXn29",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "5ce044df-ad90-45d9-b522-61aca3c44438",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9a3680339d9627dc4774b2684cd4b6d3913aea163e359d6cb7e8f48f202223ff"
+  },
+  "nodeGroups": [],
+  "id": "aAcPFKl8ygg8qw2E",
+  "tags": []
+}
